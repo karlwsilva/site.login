@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tela de Login / Cadastro</title>
+  <style>
+    :root{ --bg:#0f1724; --card:#0b1220; --accent:#06b6d4; --muted:#94a3b8; --glass: rgba(255,255,255,0.04);} 
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Inter,system-ui,Segoe UI,Roboto,Arial;color:#e6eef6;background:linear-gradient(180deg,#071029 0%, #071a2a 100%)}
+    .wrap{min-height:100%;display:grid;place-items:center;padding:24px}
+
+    .card{
+      width:100%;max-width:920px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.012));
+      border-radius:14px;box-shadow:0 10px 30px rgba(2,6,23,0.6);overflow:hidden;display:grid;grid-template-columns:1fr 420px}
+
+    .left{padding:40px 36px;background:linear-gradient(135deg, rgba(6,182,212,0.06), rgba(99,102,241,0.02));display:flex;flex-direction:column;gap:20px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:52px;height:52px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#6366f1);display:grid;place-items:center;color:#04203a;font-weight:700}
+    h1{margin:0;font-size:20px}
+    p.lead{margin:0;color:var(--muted)}
+
+    .illustration{flex:1;display:grid;place-items:center}
+    .ill-box{width:100%;max-width:320px;height:220px;border-radius:10px;background:var(--glass);display:grid;place-items:center;color:var(--muted);font-size:14px;padding:18px}
+
+    .right{padding:36px;display:flex;flex-direction:column;gap:18px;background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent)}
+    form{display:flex;flex-direction:column;gap:12px}
+    label{font-size:13px;color:var(--muted)}
+    input[type=text],input[type=email],input[type=password]{padding:12px 14px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit;outline:none}
+    .row{display:flex;gap:12px}
+    .btn{padding:12px 14px;border-radius:10px;border:0;cursor:pointer;font-weight:600}
+    .btn-primary{background:linear-gradient(90deg,var(--accent),#6366f1);color:#041226}
+    .btn-ghost{background:transparent;border:1px solid rgba(255,255,255,0.05);color:var(--muted)}
+    .small{font-size:13px;color:var(--muted);display:flex;align-items:center;justify-content:space-between}
+    .link{color:var(--accent);cursor:pointer;text-decoration:underline}
+
+    .or{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:13px}
+    .or::before,.or::after{content:'';flex:1;height:1px;background:rgba(255,255,255,0.02);border-radius:2px}
+
+    /* modal */
+    .modal-backdrop{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:linear-gradient(0deg, rgba(2,6,23,0.6), rgba(2,6,23,0.6));z-index:60}
+    .modal{width:100%;max-width:520px;background:linear-gradient(180deg,#071728,#052233);border-radius:12px;padding:20px;box-shadow:0 30px 60px rgba(2,6,23,0.7)}
+    .modal h2{margin:0 0 8px 0}
+
+    footer{padding:16px;text-align:center;color:var(--muted);font-size:13px}
+
+    @media(max-width:880px){.card{grid-template-columns:1fr;}.left{display:none}.right{padding:20px}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card" role="main">
+      <div class="left">
+        <div class="brand">
+          <div class="logo">SG</div>
+          <div>
+            <h1>Sistema de Exemplo</h1>
+            <p class="lead">Acesso seguro — Faça login ou crie uma conta</p>
+          </div>
+        </div>
+
+        <div class="illustration">
+          <div class="ill-box">
+            <strong>Bem-vindo!</strong>
+            <div style="height:12px"></div>
+            Aqui você pode testar um formulário de login e um botão de cadastro que abre um modal com o formulário de registro.
+          </div>
+        </div>
+
+        <div style="font-size:12px;color:var(--muted)">
+          Dica: este exemplo guarda os dados no localStorage do navegador apenas para demonstrar o fluxo — não use isso em produção.
+        </div>
+      </div>
+
+      <div class="right">
+        <div>
+          <h2>Entrar</h2>
+          <p class="small">Use seu e‑mail cadastrado para acessar.</p>
+        </div>
+
+        <form id="loginForm" onsubmit="return false;">
+          <div>
+            <label for="email">E‑mail</label>
+            <input id="email" type="email" placeholder="seu@exemplo.com" required />
+          </div>
+          <div>
+            <label for="password">Senha</label>
+            <input id="password" type="password" placeholder="senha" required />
+          </div>
+
+          <div class="row">
+            <button class="btn btn-primary" id="btnLogin">Entrar</button>
+            <button class="btn btn-ghost" id="btnOpenRegister">Cadastro</button>
+          </div>
+
+          <div class="small">
+            <label><input id="remember" type="checkbox" /> Lembrar</label>
+            <span class="link" id="forgot">Esqueci a senha</span>
+          </div>
+
+          <div class="or">ou</div>
+
+          <div style="display:flex;gap:8px">
+            <button class="btn btn-ghost" id="btnFakeGoogle">Entrar com Google</button>
+            <button class="btn btn-ghost" id="btnFakeGit">Entrar com GitHub</button>
+          </div>
+        </form>
+
+        <div id="message" style="color:#f4b5b5;font-weight:600"></div>
+
+      </div>
+    </div>
+
+    <footer>Exemplo simples — HTML + JS. Teste localmente salvando este arquivo e abrindo no navegador.</footer>
+  </div>
+
+  <!-- Modal de Cadastro -->
+  <div class="modal-backdrop" id="modal" role="dialog" aria-hidden="true">
+    <div class="modal" role="document">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+        <h2>Criar Conta</h2>
+        <button id="closeModal" class="btn btn-ghost">Fechar</button>
+      </div>
+
+      <form id="registerForm" onsubmit="return false;">
+        <div>
+          <label for="rname">Nome</label>
+          <input id="rname" type="text" placeholder="Seu nome" required />
+        </div>
+        <div>
+          <label for="remail">E‑mail</label>
+          <input id="remail" type="email" placeholder="seu@exemplo.com" required />
+        </div>
+        <div>
+          <label for="rpass">Senha</label>
+          <input id="rpass" type="password" placeholder="senha (min 6)" required />
+        </div>
+        <div style="margin-top:12px;display:flex;gap:10px;justify-content:flex-end">
+          <button class="btn btn-ghost" id="cancelReg">Cancelar</button>
+          <button class="btn btn-primary" id="submitReg">Criar conta</button>
+        </div>
+      </form>
+
+      <div id="regMessage" style="margin-top:8px;color:#bff0c9;font-weight:600"></div>
+    </div>
+  </div>
+
+  <script>
+    // ===== Utilitários simples =====
+    const $ = (id)=>document.getElementById(id);
+
+    // Abrir / fechar modal
+    const modal = $('modal');
+    $('btnOpenRegister').addEventListener('click', (e)=>{ e.preventDefault(); openModal(); });
+    $('closeModal').addEventListener('click', ()=>closeModal());
+    $('cancelReg').addEventListener('click', (e)=>{ e.preventDefault(); closeModal(); });
+    modal.addEventListener('click', (e)=>{ if(e.target===modal) closeModal(); });
+
+    function openModal(){ modal.style.display='flex'; modal.setAttribute('aria-hidden','false'); }
+    function closeModal(){ modal.style.display='none'; modal.setAttribute('aria-hidden','true'); }
+
+    // Simples "banco" no localStorage (apenas para demo)
+    function getUsers(){ try{ return JSON.parse(localStorage.getItem('demo_users')||'[]') }catch(e){return[]} }
+    function saveUsers(users){ localStorage.setItem('demo_users', JSON.stringify(users)) }
+
+    // tratar cadastro
+    $('submitReg').addEventListener('click', (e)=>{
+      e.preventDefault();
+      const name=$('rname').value.trim();
+      const email=$('remail').value.trim().toLowerCase();
+      const pass=$('rpass').value;
+      const msg=$('regMessage'); msg.textContent='';
+      if(!name||!email||pass.length<6){ msg.style.color='#f4b5b5'; msg.textContent='Preencha corretamente (senha mínimo 6 caracteres).'; return }
+      const users=getUsers();
+      if(users.find(u=>u.email===email)){ msg.style.color='#f4b5b5'; msg.textContent='E‑mail já cadastrado.'; return }
+      users.push({name,email,pass}); saveUsers(users);
+      msg.style.color='#bff0c9'; msg.textContent='Conta criada com sucesso! Você pode entrar.';
+      setTimeout(()=>{ closeModal(); },1200);
+    });
+
+    // tratar login
+    $('btnLogin').addEventListener('click', (e)=>{
+      e.preventDefault();
+      const email=$('email').value.trim().toLowerCase();
+      const pass=$('password').value;
+      const users=getUsers();
+      const found=users.find(u=>u.email===email && u.pass===pass);
+      const msg=$('message'); msg.textContent='';
+      if(found){ msg.style.color='#bff0c9'; msg.textContent='Login efetuado! Bem‑vindo, '+found.name; 
+        // exemplo: redirecionar para dashboard fictício
+        setTimeout(()=>{ alert('Redirecionando para o painel (exemplo)...'); },400);
+      } else { msg.style.color='#f4b5b5'; msg.textContent='E‑mail ou senha incorretos.' }
+    });
+
+    // simular "entrar com" — apenas placeholder
+    $('btnFakeGoogle').addEventListener('click', (e)=>{ e.preventDefault(); alert('Simulação: entrar com Google (não implementado).'); });
+    $('btnFakeGit').addEventListener('click', (e)=>{ e.preventDefault(); alert('Simulação: entrar com GitHub (não implementado).'); });
+
+    // tecla ESC fecha modal
+    document.addEventListener('keydown', (e)=>{ if(e.key==='Escape') closeModal(); });
+
+    // inicializar: criar um usuário de teste se não existir
+    (function seed(){ const users=getUsers(); if(users.length===0){ users.push({name:'Teste',email:'teste@exemplo.com',pass:'123456'}); saveUsers(users); } })();
+  </script>
+</body>
+</html>
